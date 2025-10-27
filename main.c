@@ -9,6 +9,7 @@ int main(void){ // TODO add command line args
 	char** argv = NULL;
 
 	char cwd[128] = {0};
+	int status = EXIT_SUCCESS;
 
 	int running = 1;
 	while(running){
@@ -17,7 +18,7 @@ int main(void){ // TODO add command line args
 		line = get_line();
 		int argc = parse_args(line, &argv);
 
-		if(!run(argc, argv)){
+		if(!run(argc, argv, &status)){
 			running = 0;
 		}
 
@@ -26,5 +27,5 @@ int main(void){ // TODO add command line args
 		free(argv);
 	}
 
-	return EXIT_SUCCESS;
+	return status;
 }
