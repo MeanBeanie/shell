@@ -33,7 +33,7 @@ int run(int argc, char** argv, int* status){
 		int pid = fork();
 		if(pid == 0){
 			// in child process
-			if(execvp(argv[0], &argv[1]) == -1){
+			if(execvp(argv[0], argv) == -1){
 				fprintf(stderr, "%s: %s\n", argv[0], strerror(errno));
 				(*status) = EXIT_FAILURE;
 			}
@@ -41,6 +41,9 @@ int run(int argc, char** argv, int* status){
 		}
 		else if(pid > 0){
 			(*status) = waitpid(pid, NULL, 0);
+		}
+		else{
+			perror("fork");
 		}
 	}
 	
